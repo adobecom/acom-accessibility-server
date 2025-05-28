@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "dc-accessibility-server": {
+      "command": "node",
+      "args": [
+        "/Users/blainegunn/Sites/MCPs/mcp-server/src/mcp-server.js"
+      ],
+      "env": {
+        "BLOCKS_PATH": "./blocks"
+      }
+    }
+  }
+}

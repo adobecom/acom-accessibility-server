@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MCP Server Test Interface</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .section {
+            margin-bottom: 20px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        h1, h2 {
+            color: #333;
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        input, select {
+            padding: 8px;
+            margin: 5px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        #response {
+            background-color: #f8f9fa;
+            padding: 10px;
+            border-radius: 4px;
+            margin-top: 10px;
+            white-space: pre-wrap;
+        }
+        .error {
+            color: red;
+        }
+        .success {
+            color: green;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>MCP Server Test Interface</h1>
+        
+        <div class="section">
+            <h2>Health Check</h2>
+            <button onclick="checkHealth()">Check Server Health</button>
+            <div id="healthResponse"></div>
+        </div>
+
+        <div class="section">
+            <h2>Context Management</h2>
+            <div>
+                <input type="text" id="sessionId" placeholder="Session ID">
+                <textarea id="contextData" placeholder="Context Data (JSON)" rows="4" style="width: 100%;"></textarea>
+                <button onclick="storeContext()">Store Context</button>
+                <button onclick="getContext()">Get Context</button>
+                <button onclick="deleteContext()">Delete Context</button>
+            </div>
+            <div id="contextResponse"></div>
+        </div>
+
+        <div class="section">
+            <h2>Accessibility Analysis</h2>
+            <div>
+                <select id="blockSelect">
+                    <option value="verb-widget">verb-widget</option>
+                    <option value="rnr">rnr</option>
+                    <option value="dc-converter-widget">dc-converter-widget</option>
+                    <option value="unity">unity</option>
+                    <option value="dc-merch-card-checkbox">dc-merch-card-checkbox</option>
+                    <option value="susi-light">susi-light</option>
+                    <option value="prompt-card">prompt-card</option>
+                    <option value="mobile-widget">mobile-widget</option>
+                    <option value="dc-converter-widget-ootb">dc-converter-widget-ootb</option>
+                    <option value="eventwrapper">eventwrapper</option>
+                    <option value="interactive-marquee">interactive-marquee</option>
+                    <option value="personalization">personalization</option>
+                    <option value="pricing-card">pricing-card</option>
+                    <option value="app-banner">app-banner</option>
+                </select>
+                <button onclick="analyzeBlock()">Analyze Block</button>
+                <button onclick="fixBlock()">Fix Issues</button>
+            </div>
+            <div id="accessibilityResponse"></div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:3000';
+
+        async function checkHealth() {
+            try {
+                const response = await fetch(`${API_BASE}/health`);
+                const data = await response.json();
+                document.getElementById('healthResponse').innerHTML = 
+                    `<pre class="success">${JSON.stringify(data, null, 2)}</pre>`;
+            } catch (error) {
+                document.getElementById('healthResponse').innerHTML = 
+                    `<pre class="error">Error: ${error.message}</pre>`;
+            }
+        }
+
+        async function storeContext() {
+            try {
+                const sessionId = document.getElementById('sessionId').value;
+                const contextData = document.getElementById('contextData').value;
+                
+                const response = await fetch(`${API_BASE}/context`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        sessionId,
+                        context: JSON.parse(contextData)
+                    })
+                });
+                
+                const data = await response.json();
+                document.getElementById('contextResponse').innerHTML = 
+                    `<pre class="success">${JSON.stringify(data, null, 2)}</pre>`;
+            } catch (error) {
+                document.getElementById('contextResponse').innerHTML = 
+                    `<pre class="error">Error: ${error.message}</pre>`;
+            }
+        }
+
+        async function getContext() {
+            try {
+                const sessionId = document.getElementById('sessionId').value;
+                const response = await fetch(`${API_BASE}/context/${sessionId}`);
+                const data = await response.json();
+                document.getElementById('contextResponse').innerHTML = 
+                    `<pre class="success">${JSON.stringify(data, null, 2)}</pre>`;
+            } catch (error) {
+                document.getElementById('contextResponse').innerHTML = 
+                    `<pre class="error">Error: ${error.message}</pre>`;
+            }
+        }
+
+        async function deleteContext() {
+            try {
+                const sessionId = document.getElementById('sessionId').value;
+                const response = await fetch(`${API_BASE}/context/${sessionId}`, {
+                    method: 'DELETE'
+                });
+                const data = await response.json();
+                document.getElementById('contextResponse').innerHTML = 
+                    `<pre class="success">${JSON.stringify(data, null, 2)}</pre>`;
+            } catch (error) {
+                document.getElementById('contextResponse').innerHTML = 
+                    `<pre class="error">Error: ${error.message}</pre>`;
+            }
+        }
+
+        async function analyzeBlock() {
+            try {
+                const blockName = document.getElementById('blockSelect').value;
+                const response = await fetch(`${API_BASE}/accessibility/analyze/${blockName}`);
+                const data = await response.json();
+                document.getElementById('accessibilityResponse').innerHTML = 
+                    `<pre class="success">${JSON.stringify(data, null, 2)}</pre>`;
+            } catch (error) {
+                document.getElementById('accessibilityResponse').innerHTML = 
+                    `<pre class="error">Error: ${error.message}</pre>`;
+            }
+        }
+
+        async function fixBlock() {
+            try {
+                const blockName = document.getElementById('blockSelect').value;
+                const response = await fetch(`${API_BASE}/accessibility/fix/${blockName}`, {
+                    method: 'POST'
+                });
+                const data = await response.json();
+                document.getElementById('accessibilityResponse').innerHTML = 
+                    `<pre class="success">${JSON.stringify(data, null, 2)}</pre>`;
+            } catch (error) {
+                document.getElementById('accessibilityResponse').innerHTML = 
+                    `<pre class="error">Error: ${error.message}</pre>`;
+            }
+        }
+    </script>
+</body>
+</html> 

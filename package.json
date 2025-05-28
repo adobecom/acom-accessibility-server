@@ -1,0 +1,55 @@
+{
+  "name": "acom-accessibility-mcp-server",
+  "version": "1.0.0",
+  "description": "Adobe.com Accessibility MCP Server - A Model Context Protocol server for comprehensive accessibility analysis of AEM blocks with screen reader focus",
+  "main": "src/mcp-server.js",
+  "type": "module",
+  "keywords": [
+    "accessibility",
+    "mcp",
+    "model-context-protocol",
+    "aem",
+    "franklin",
+    "milo",
+    "screen-reader",
+    "wcag",
+    "aria"
+  ],
+  "author": "Adobe Experience Manager Team",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/adobe/acom-accessibility-mcp-server"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "mcp": "node src/mcp-server.js",
+    "dev": "nodemon src/index.js",
+    "test": "node test-mcp.js",
+    "setup": "node setup-mcp.js",
+    "setup-milo": "node setup-mcp.js",
+    "help": "echo 'Usage: npm run setup [project-path] - Setup MCP for a project'"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "winston": "^3.11.0"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "nodemon": "^3.0.2"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  },
+  "files": [
+    "src/",
+    "setup-mcp.js",
+    "test-mcp.js",
+    "README.md",
+    "USAGE_GUIDE.md",
+    "example-mcp-config.json"
+  ]
+}
